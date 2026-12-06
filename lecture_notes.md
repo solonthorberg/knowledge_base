@@ -11,6 +11,83 @@
 
 ---
 
+# Lecture 6 Computer Networks (part 1)
+
+## Open Source Intelligence (OSINT)
+
+The practice of collecting, analyzing and deciding on information that s publicly available and legally accessible.
+
+OSINT vs.  Classified Intelligence
+- Does not involve hacking, spying, or stealing restricted data.
+- Relies entirely on data found in the public domain.
+
+OSINT encompasses:
+- The Internet (search engines, social media, discussion boards, domain registrations).
+- Government & public records (court filings, property records, consensus data, financial records, annual reports).
+- Grey literature (technical reports, whitepapers, conference proceedings, metadata, GitHub commit history).
+- Mass media (news broadcasts, print media, radio).
+
+### Applications in Cybersecurity
+
+Red Team: Penetration Testing
+- Gathering info before touching a server.
+- Mapping network infrastructure via public DNS records.
+- Identifying employees for social engineering tests.
+
+Blue Team: Defense
+- Monitoring "paste sites" (e.g., Pastebin) for leaked credentials.
+- Tracking threat actors on dark web forums.
+- Scanning for accidental public code repository leaks.
+
+### Applications in Other Sectors
+
+- Law Enforcement & Intelligence (counter terrorism and tracking criminal networks without needing warrants for private data).
+- Business Intelligence (competitive analysis and supply chain verification).
+- Journalism (fact-checking and geolocation of events, verifying war zone footage using satelliite imagery and landmarks).
+
+### Malicious Applications (Black Hats)
+
+- Target Profiling (using LinkedIn to identify SysAdmins and their tech stack).
+- Social Engineering (spear-phising emails based on social media posts).
+- Doxing / doc dropping (aggregating disparate data points to reveal a user's identity and address in order to intimidate, harass or endanger).
+
+### Tools and Techniques
+
+- Using commands to filter results for specific data types.
+- Alternative search engines (different rankings and different vendor promises).
+- OSINT Framework for different tools.
+- DNS Records (describe a company's suppliers, not only its addresses).
+- Certificates/crt.sh (finds subdomains, internal and staging hostnames).
+- Metadata in Documents (e.g., author, software & version, creation & modification dates in PDFs).
+- Technology Stack Fingerprinting (response headers, HTML, Wappanalyzer, job ads).
+
+## Operational Security (OPSEC)
+
+The process of protecting individual pieces of data that could be grouped together to give away critical information (like your identity or location).
+
+The risk:
+- Every website logs your IP address, device type, and "Referrer".
+- Reciprocal Surveillance: if you investigate a sophisticated target, they read their server logs and seee who is looking and from where.
+
+### Protecting Hardware & Software
+
+Isolating the research environment to protect the host machine from malware and trackers.
+- Virtual Machines (VMs).
+- Tails OS: an amnesic live system on a USB stick, all traffic through Tor.
+
+### Hiding Location & Identity
+
+- Location (VPN, Tor, a network that is not yours - keeps your address from target but not from the provider).
+- Fingerprinting (use a script blocker, and a browser that has never logged into your own accounts).
+- Identity (use a sock puppet, a fake persona with a photo that cannot be traced, e.g. AI generated).
+
+### Behavioral OPSEC (Human Factors)
+
+Technology does not matter if human error occurs.
+- Avoid Cross-Contamination (never log into a personal account inside your investigation VM, one cookie can link your real identity to your sock puppet).
+- Physical Separation (do not conduct investigations on your personal devices).
+- Copy/Paste Discipline (ensure you do no accidentally paste a personal URL or password into a research window).
+
 # Lecture 7 Computer Networks (Part 2)
 
 ## Node-to-Node delivery on the same network
