@@ -11,7 +11,7 @@
 
 ---
 
-# Lecture 6 Computer Networks (part 1)
+# Lecture 6 OSINT & OPSEC
 
 ## Open Source Intelligence (OSINT)
 
@@ -87,6 +87,141 @@ Technology does not matter if human error occurs.
 - Avoid Cross-Contamination (never log into a personal account inside your investigation VM, one cookie can link your real identity to your sock puppet).
 - Physical Separation (do not conduct investigations on your personal devices).
 - Copy/Paste Discipline (ensure you do no accidentally paste a personal URL or password into a research window).
+
+# Lecture 6 Computer Networks (part 1)
+
+## Network Equipment
+
+- LAN switch: frames to the addressed port.
+- Router: between networks.
+- Home router: switch + AP + router + NAT + firewall.
+
+## Packet Switching
+
+Data is delivered via packet switching. Packets may take any path, the receiver reassembles them.
+
+## Identity & Addressing
+
+### Problem: How do we identify a device among billions?
+
+- LAN: MAC address (physical, hardcoded on the NIC).
+- Internet: IP address (logical, routable across the internet).
+- Application: domain names (readable, and mapped to IP addresses by DNS).
+
+### Potential Attacks
+
+- Spoofing: faking the source address in a packet.
+- Attacks on the mappings between addresses: ARP poisoning, DNS cache poinsoning, ...
+
+## Finding the Path
+
+### Problem: How does a packet know which wire leads to the destination?
+
+- Layer 2 (LAN): the switch's MAC table, broadcast, default gateway.
+- Layer 3 (Internet): routers keep routing tables, next hop per destination, built by protocols such as BGP.
+
+### Potential Attacks
+
+- Overloading the switch, until it falls back to broadcast.
+- Attacking the protocols that build the table, e.g. BGP hijacking.
+
+## Application Multiplexing
+
+### Problem: Which application gets the data once it arrives?
+
+- Ports: 0-1023 well known (HTTP 80, SSH 22), higher numbers ephemeral, one per client connection.
+- Socket: IP address + port = one connection.
+
+### Security Context: Attack Surface
+
+Every open port is a potential entry point (port scanning - nmap).
+
+## Communication Language: What is a Protocol?
+
+- Definition: the rules for the format, order and timing of the messages two entities exchange, and the bahavior expected of each.
+- Components: syntax (format), semantics (meaning), timing (speed, timeouts), expected behavior (what comes next).
+
+### Security Context:  Protocol vs. Reality
+
+Vulnerabilites arise when the implementation assumes that the other side follows the protocol.
+
+## Physical + (Data) Link Layer
+
+### Physical Layer Functions
+
+- Transmitting and receiving bits over a physical medium.
+- Synchronization between sender and receiver clocks.
+- Encoding & signaling: how bits are represented (+5V vs 0V, light pulses, RF waves).
+
+### Physical Layer: Security Context
+
+- Wiretapping: copper radiates, so it can be tapped without cutting the wire.
+- Jamming: denial of servce against the medium (common on wireless).
+- Rouge devices: anything plugged into a wall port is inside the firewall.
+- Rule #1: physical access beats every software control.
+
+### Link Layer Functions
+
+Node-to-Node delivery on the same network.
+- Framing: determining the start and end of packets in the bit stream.
+- Error detection and correction: deal with transmission errors.
+- Medium access control: who gets to transmit when?
+- Flow control: don't send faster than the receiver can handle.
+- Provide an interface to the Network Layer that is (somewhat) independent of type of physical link.
+
+### Link Layer Protocols
+
+- Ethernet (802.3): wired LANs. Shared medium with collision detection (CSMA/CD), in practice point-to-point through switches.
+- Wi-Fi (802.11): shared medium, every packet broadcast to everyone in range, collision avoidance (CSMA/CA).
+- Bluetooth (802.15.1): personal area network, master/slave with frequency hopping (FHSS) against interference.
+- USB: host-controlled polling - a device speaks only when the host asks.
+- ARP: maps an IP address to a MAC address on the local link by asking everyone.
+
+## Layer 2 Vulnerabilities
+
+### Wired Networks
+
+ARP Poisoning -> Man-in-the-Middle
+- Mechanism: unsolicited ARP replies - "I am the router", "I am the victim".
+- Result: traffic now floods through the attacker, who can read and modify it.
+
+MAC Flooding
+- Mechanism: thousands of random fake MAC addresses per second.
+- Result: the table fills, the switch fails open and broadcasts everything to every port.
+
+### Bluetooth
+
+Each of these is an implementation bug, due to the design.
+- Economy of Mechanism: two stacks (Classic, LE) and dozens of profiles, so the attack surface is a pruduct of optional features.
+- Complete Mediation: a pairing outlives the session, so one trust decision is permanent.
+- Fal-Safe Defaults: security is negotiated, not required.
+- Least Privilege: trust is per device, not per capability (a paired speaker can claim to be a keyboard).
+
+### Rogue Access
+
+A rogue access point listens for client probe requests and answers them. Clients join it, and the attacker can then:
+- Capture packets: all unencrypted traffic.
+- Spoof DNS: resolve known websites to a fake login page.
+- Show a captive portal: "Login to Free Wi-Fi" to collect credentials.
+
+### Deauthentication
+
+Deauthentication/Jamming (Dos)
+- Mechanism: spoofed "deauth" management frames disconnect clients from the real access point.
+- Goal: disruption, or forcing a reconnect to capture the handshake for offline cracking.
+
+### Physical
+
+Physical Interface Trust (e.g., BadUSB)
+- Mechanism: A USB flash drive masquerading as a Human Interface Device (keyboard).
+- Result: OS trusts keystrokes implicitly, allows instant script execution.
+
+## Defending Layer 2
+
+- MAC flooding: port security (cap the MAC addresses a port may learn, so the table cannot be flushed)
+- ARP poisoning: dynamic ARP inspection, or static ARP entries on the hosts that matter.
+- A rogue device on a wall port: the port authenticates the device before it gets a network.
+- BadUSB: no software control exists, disable the port or trust only your own cables.
 
 # Lecture 7 Computer Networks (Part 2)
 
